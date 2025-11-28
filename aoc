@@ -1,0 +1,30 @@
+#!/bin/sh
+
+day="$1"
+
+if [ -z "$day" ]; then
+  echo "Usage: aoc day1"
+  exit 1
+fi
+
+mkdir -p "$day"
+
+touch "$day/sample.txt"
+touch "$day/test.txt"
+
+first_char="$(printf '%s' "$day" | cut -c1 | tr '[:lower:]' '[:upper:]')"
+rest="$(printf '%s' "$day" | cut -c2-)"
+class_name="Main${first_char}${rest}"
+
+javafile="$day/${class_name}.java"
+
+cat > "$javafile" <<EOF
+public class ${class_name} {
+    public static void main(String[] args) {
+        System.out.println("AoC $day running...");
+    }
+}
+EOF
+
+echo "Created directory '$day' with sample.txt, test.txt and ${class_name}.java"
+
