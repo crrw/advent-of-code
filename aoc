@@ -19,6 +19,8 @@ class_name="Main${first_char}${rest}"
 javafile="$day/${class_name}.java"
 
 cat > "$javafile" <<EOF
+package ${day};
+
 public class ${class_name} {
     public static void main(String[] args) {
         System.out.println("AoC $day running...");
